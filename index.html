@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTrack - Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "DM Sans", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #d8ece8, #b9d2d0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      min-height: 580px;
+      background: #f7fbfb;
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+    }
+
+    .left-panel {
+      background: linear-gradient(160deg, #eff8f7, #dfeeee);
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #2e9e7e;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 8px 20px rgba(46, 158, 126, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 22px;
+      color: #17322c;
+      margin-bottom: 2px;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: #54726b;
+    }
+
+    .hero {
+      margin-top: 25px;
+    }
+
+    .hero h2 {
+      font-size: 34px;
+      line-height: 1.25;
+      color: #1d2c2a;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #526866;
+      max-width: 420px;
+    }
+
+    .features {
+      margin-top: 28px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .feature {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid #d8e6e3;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .feature h4 {
+      font-size: 14px;
+      color: #17322c;
+      margin-bottom: 6px;
+    }
+
+    .feature p {
+      font-size: 12.8px;
+      color: #58706a;
+      line-height: 1.5;
+    }
+
+    .right-panel {
+      padding: 50px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #f7fbfb;
+    }
+
+    .form-head {
+      margin-bottom: 24px;
+    }
+
+    .form-head h2 {
+      font-size: 30px;
+      color: #2e9e7e;
+      margin-bottom: 8px;
+    }
+
+    .form-head p {
+      font-size: 14px;
+      color: #6a7d7a;
+      line-height: 1.6;
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid #d7e2df;
+      border-radius: 12px;
+      background: #fff;
+      outline: none;
+      font-size: 14px;
+      color: #1f2f2d;
+      transition: 0.2s ease;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: #2e9e7e;
+      box-shadow: 0 0 0 3px rgba(46, 158, 126, 0.1);
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 8px 0 18px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #627572;
+    }
+
+    .remember input {
+      accent-color: #2e9e7e;
+    }
+
+    .forgot {
+      text-decoration: none;
+      font-size: 13px;
+      color: #2e9e7e;
+      font-weight: 600;
+    }
+
+    .forgot:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #18312e;
+      color: white;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary:hover {
+      background: #102422;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #314744;
+      border: 1px solid #d7e2df;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f8f6;
+      border-color: #bdd4cf;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      color: #9aacaa;
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #dbe6e3;
+    }
+
+    .signup-link {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #697d79;
+    }
+
+    .signup-link a {
+      color: #2e9e7e;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+    }
+
+    .toast {
+      display: none;
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #18312e;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 1000;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    @media (max-width: 860px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      .left-panel {
+        display: none;
+      }
+
+      .right-panel {
+        padding: 34px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <div class="brand">
+        <div class="brand-logo">E</div>
+        <div class="brand-text">
+          <h1>EduTrack</h1>
+          <p>AI-powered personalized learning</p>
+        </div>
+      </div>
+
+      <div class="hero">
+        <h2>Stop learning gaps before they become dropouts.</h2>
+        <p>
+          EduTrack helps students identify weak concepts early, receive adaptive support,
+          and build a personalized learning path based on their actual understanding.
+        </p>
+
+        <div class="features">
+          <div class="feature">
+            <h4>Concept Gap Detection</h4>
+            <p>Pinpoint the exact topic where a student starts struggling.</p>
+          </div>
+          <div class="feature">
+            <h4>Adaptive Quiz Flow</h4>
+            <p>Adjust difficulty and topic sequence based on performance.</p>
+          </div>
+          <div class="feature">
+            <h4>Personalized Learning Paths</h4>
+            <p>Guide each student with a custom recovery and growth roadmap.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="form-head">
+        <h2>Welcome Back</h2>
+        <p>Login to continue your personalized learning journey.</p>
+      </div>
+
+      <div class="input-group">
+        <input id="email" type="email" placeholder="College email address" />
+      </div>
+
+      <div class="input-group">
+        <input id="password" type="password" placeholder="Password" />
+      </div>
+
+      <div class="input-group">
+        <input id="collegeCode" type="text" placeholder="College / Institute code" />
+      </div>
+
+      <div class="input-group">
+        <select id="role">
+          <option value="">Select role</option>
+          <option value="Student">Student</option>
+          <option value="Teacher">Teacher</option>
+          <option value="Mentor">Mentor</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label class="remember">
+          <input type="checkbox" id="remember" />
+          Keep me signed in
+        </label>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+
+      <button class="btn btn-primary" onclick="login()">Log In</button>
+
+      <div class="divider">or</div>
+
+      <button class="btn btn-secondary" onclick="googleLogin()">
+        Continue with Google
+      </button>
+
+      <p class="signup-link">
+        New here? <a href="signup.html">Create your account</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
