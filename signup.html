@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTrack – Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #b2c8c8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: #f0f4f4;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.10);
+      padding: 34px 30px;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-size: 28px;
+      color: #2e9e7e;
+      margin-bottom: 6px;
+    }
+
+    .brand p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .input-wrap {
+      margin-bottom: 14px;
+    }
+
+    .input-wrap input,
+    .input-wrap select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid #d8dfdf;
+      background: #fff;
+      font-size: 14px;
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+      color: #333;
+    }
+
+    .input-wrap input:focus,
+    .input-wrap select:focus {
+      border-color: #2e9e7e;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: #1a2e2e;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 8px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: #102020;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .login-link a {
+      color: #2e9e7e;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    .toast {
+      display: none;
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a2e2e;
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 40px;
+      font-size: 13px;
+      z-index: 999;
+    }
+
+    @media (max-width: 560px) {
+      .card {
+        padding: 26px 20px;
+      }
+
+      .brand h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="brand">
+      <h1>Create Account</h1>
+      <p>Join EduTrack and build your personalized learning journey.</p>
+    </div>
+
+    <div class="input-wrap">
+      <input type="text" id="fullName" placeholder="Full name" />
+    </div>
+
+    <div class="input-wrap">
+      <input type="email" id="email" placeholder="College email address" />
+    </div>
+
+    <div class="input-wrap">
+      <input type="password" id="password" placeholder="Create password" />
+    </div>
+
+    <div class="input-wrap">
+      <input type="password" id="confirmPassword" placeholder="Confirm password" />
+    </div>
+
+    <div class="input-wrap">
+      <input type="text" id="collegeCode" placeholder="College / Institute code" />
+    </div>
+
+    <div class="input-wrap">
+      <select id="role">
+        <option value="">Select role</option>
+        <option value="Student">Student</option>
+        <option value="Teacher">Teacher</option>
+        <option value="Mentor">Mentor</option>
+        <option value="Admin">Admin</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="signup()">Create Account</button>
+
+    <p class="login-link">
+      Already have an account? <a href="index.html">Log in</a>
+    </p>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
